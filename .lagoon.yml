@@ -2,9 +2,6 @@ docker-compose-yaml: docker-compose.yml
 
 project: claw-drupal-ch
 
-environment_variables:
-  git_sha: 'true'
-
 tasks:
   post-rollout:
     - run:
@@ -16,28 +13,8 @@ tasks:
         command: drush cr
         service: cli
 
-routes:
-  insecure: Redirect
-
 environments:
-  main:
+  prod:
     routes:
       - nginx:
-        - claw.drupal.ch:
-            tls-acme: 'true'
-            insecure: Redirect
-            hsts: max-age=31536000
-      - cli: none
-      - php: none
-      - mariadb: none
-
-  production:
-    routes:
-      - nginx:
-        - claw.drupal.ch:
-            tls-acme: 'true'
-            insecure: Redirect
-            hsts: max-age=31536000
-      - cli: none
-      - php: none
-      - mariadb: none
+        - claw.drupal.ch
